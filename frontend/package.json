@@ -26,6 +26,15 @@
     "typescript-eslint": "^8.18.0",
     "vite": "^6.4.5",
     "vitest": "^5.0.2",
-    "vue-tsc": "^2.2.0"
+    "vue-tsc": "^3.3.14"
+  },
+  "overrides": {
+    "js-beautify": {
+      "editorconfig": "4.0.2",
+      "glob": "15.0.0"
+    }
+  },
+  "engines": {
+    "node": ">=22"
   }
 }

@@ -1,6 +1,20 @@
 # Parâmetros de predição
 
-> **Revisão contextual — 30/10/2026.** [Estado vigente](../projeto/STATE.md) · [RDP](../contexto/RELATORIO-PENDENCIAS-2026-10-20.md) · [Refatoração e D+7](../operacoes/refatoracao-controle-d7-2026-10-30.md). Versão 0.1.0, janela 14/7, reference-v1 ativa; infraestrutura D+7 separada implementada e desativada. Piloto v5 preservado. Resultados e decisões anteriores neste documento são registros históricos e não qualificam automaticamente novos commits.
+> **Integração na develop — 02/12/2026:** esta entrega reúne o código revisado e sua documentação. A publicação documental anterior na develop2 permanece separada. Qualificação local aprovada; consultar a CI do commit publicado antes de promoção ou deploy.
+
+## Parâmetros vigentes — consolidação de 02/12/2026
+
+**Situação em 02/12/2026:** os incrementos de frontend e avisos, seus testes e a refatoração integram esta entrega na develop, sobre a base `064444b2fd07bc839364060bd8e99a45ccfc2461`. A validação local passou; os workflows remotos qualificam o SHA publicado. Esta integração não é deploy, release ou comprovação de melhoria de precisão.
+
+Consulta pública 14/7 preservada; regras reference-v1 não foram reparametrizadas silenciosamente. weather-notices-v1 descreve ocorrência; weather-outlook-v1 descreve intensidade e extremos com datas. Ver a análise de parâmetros para faixas OMM, adaptação INMET e limites temporais.
+
+[Incremento e comportamento](../frontend/incrementos-2026-12-02.md) · [Planejamento atual](../planejamento/avisos-contextualizados/roadmap.md) · [Estado](../projeto/STATE.md) · [Validação](../operacoes/validacao-incrementos-2026-12-02.md)
+
+## Referência anterior à revisão de dezembro
+
+O texto abaixo preserva a referência anterior. Onde houver versões, contagens ou contratos conflitantes, a consolidação acima e o STATE distinguem o estado local do remoto. Exemplos antigos precisam respeitar a janela14/7 vigente.
+
+> **Revisão contextual — 30/10/2026.** [Estado vigente](../projeto/STATE.md) · [RDP](../contexto/RELATORIO-PENDENCIAS-2026-10-20.md) · [Refatoração e D+7](https://github.com/0SunnyBoy/climaprev/blob/064444b2fd07bc839364060bd8e99a45ccfc2461/docs/operacoes/refatoracao-controle-d7-2026-10-30.md). Versão 0.1.0, janela 14/7, reference-v1 ativa; infraestrutura D+7 separada implementada e desativada. Piloto v5 preservado. Resultados e decisões anteriores neste documento são registros históricos e não qualificam automaticamente novos commits.
 
 **Revisão 20/10/2026:** política reference-v1 ativa; sem calibração/promoção. As datas públicas devem estar entre hoje UTC e +6, com no máximo sete dias consecutivos. API valida antes do serviço e calendário acompanha o corte UTC; dias meteorológicos mantêm fuso local. 14 dias apenas planejado. Exemplos com datas fixas abaixo ilustram o contrato e devem ser atualizados para a janela vigente antes da execução. [Estado](../projeto/STATE.md).
 

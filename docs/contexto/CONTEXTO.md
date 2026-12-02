@@ -1,20 +1,34 @@
 # Contexto de retomada — ClimaPrev
 
+> **Integração na develop — 02/12/2026:** esta entrega reúne o código revisado e sua documentação. A publicação documental anterior na develop2 permanece separada. Qualificação local aprovada; consultar a CI do commit publicado antes de promoção ou deploy.
+
+## Contexto de retomada — consolidação de 02/12/2026
+
+**Situação em 02/12/2026:** os incrementos de frontend e avisos, seus testes e a refatoração integram esta entrega na develop, sobre a base `064444b2fd07bc839364060bd8e99a45ccfc2461`. A validação local passou; os workflows remotos qualificam o SHA publicado. Esta integração não é deploy, release ou comprovação de melhoria de precisão.
+
+Frontend/API tiveram incremento local em 02/12; código remoto ainda exige integração. A formatação interrompeu a rastreabilidade do piloto. Não usar contagens antigas para inferir conclusão.
+
+[Incremento e comportamento](../frontend/incrementos-2026-12-02.md) · [Planejamento atual](../planejamento/avisos-contextualizados/roadmap.md) · [Estado](../projeto/STATE.md) · [Validação](../operacoes/validacao-incrementos-2026-12-02.md)
+
+## Referência anterior à revisão de dezembro
+
+O texto abaixo preserva a referência anterior. Onde houver versões, contagens ou contratos conflitantes, a consolidação acima e o STATE distinguem o estado local do remoto. Exemplos antigos precisam respeitar a janela14/7 vigente.
+
 Atualização: 30/10/2026. [Índice contextual](README.md) · [Estado](../projeto/STATE.md) · [RDP](RELATORIO-PENDENCIAS-2026-10-20.md)
 
 ## Backend independente entregue — 31/10/2026
-+
-+ClimaPrev-API recebeu somente o backend funcional do snapshot `90c61b5`, com política reference-v1 e janela 14/7. Importação inicial privada `630beba`, 550 testes operacionais, Ruff/mypy em 51 módulos, builds autônomos, HTTP/HTTPS/CORS e segurança locais aprovados. Pesquisa/candidate-1 e piloto permanecem no monorepo. [Entrega, diferenças e checks próprios](../operacoes/extracao-api-backend-2026-10-31.md). Isso conclui a extração operacional inicial; produção, licença e recursos comerciais continuam escopos próprios.
-+
-+## Publicação conferida — 31/10/2026
-+
-+Implementação D+7 e refatoração publicadas em `b2894b3`. [CI aprovado](https://github.com/0SunnyBoy/climaprev/actions/runs/41154650970) e [Security aprovado](https://github.com/0SunnyBoy/climaprev/actions/runs/41154650954) nesse SHA. Complemento posterior inclui os READMEs do frontend/gate e limpa formatação do callback D+7; AST Python idêntica, sem alteração funcional. Métrica ajustada: 461 linhas novas D+7 e redução de 42 nos arquivos existentes. Checks do complemento devem ser conferidos no próprio SHA. Piloto preservado e D+7 desativado.
-+
-+## Refatoração revisada e infraestrutura D+7 — 30/10/2026
+
+ClimaPrev-API recebeu somente o backend funcional do snapshot `90c61b5`, com política reference-v1 e janela 14/7. Importação inicial privada `630beba`, 550 testes operacionais, Ruff/mypy em 51 módulos, builds autônomos, HTTP/HTTPS/CORS e segurança locais aprovados. Pesquisa/candidate-1 e piloto permanecem no monorepo. [Entrega, diferenças e checks próprios](https://github.com/0SunnyBoy/climaprev/blob/064444b2fd07bc839364060bd8e99a45ccfc2461/docs/operacoes/extracao-api-backend-2026-10-31.md). Isso conclui a extração operacional inicial; produção, licença e recursos comerciais continuam escopos próprios.
+
+## Publicação conferida — 31/10/2026
+
+Implementação D+7 e refatoração publicadas em `b2894b3`. [CI aprovado](https://github.com/0SunnyBoy/climaprev/actions/runs/41154650970) e [Security aprovado](https://github.com/0SunnyBoy/climaprev/actions/runs/41154650954) nesse SHA. Complemento posterior inclui os READMEs do frontend/gate e limpa formatação do callback D+7; AST Python idêntica, sem alteração funcional. Métrica ajustada: 461 linhas novas D+7 e redução de 42 nos arquivos existentes. Checks do complemento devem ser conferidos no próprio SHA. Piloto preservado e D+7 desativado.
+
+## Refatoração revisada e infraestrutura D+7 — 30/10/2026
 
 Limpeza de duplicações de handlers, campos do cache, limite de datas e montagem de consultas concluída. Segunda revisão transversal corrigiu a consulta duplicada no App; terceira revisão endureceu unicidade dos slots UTC e completude dos pares da semente, com 37 testes D+7 aprovados. D+7 agora tem três módulos separados: execução/calendário, transporte/arquivo bruto e ledger/orçamento. Implementação desativada, sem alterar o piloto, a API 14/7 ou a reference-v1. Execução D+7 aguarda protocolo/calendário/E1 próprios e conclusão da quota de previsões do piloto; não roda concorrentemente com ele.
 
-Regressão local Linux: **1.207 testes backend**, Ruff e mypy em **102 módulos**; frontend Node.js 22: **61 testes**, lint/tipagem/build. OpenAPI preservado e cache equivalente à base. Redução de **42 linhas nos arquivos de runtime existentes**, com **461 linhas novas de D+7**; total no escopo medido cresce 419, sem alegação de redução global. Metadados instrumentais individuais ainda não comprovados, candidata sem superioridade demonstrada. [Entrega, revisão e limites](../operacoes/refatoracao-controle-d7-2026-10-30.md).
+Regressão local Linux: **1.207 testes backend**, Ruff e mypy em **102 módulos**; frontend Node.js 22: **61 testes**, lint/tipagem/build. OpenAPI preservado e cache equivalente à base. Redução de **42 linhas nos arquivos de runtime existentes**, com **461 linhas novas de D+7**; total no escopo medido cresce 419, sem alegação de redução global. Metadados instrumentais individuais ainda não comprovados, candidata sem superioridade demonstrada. [Entrega, revisão e limites](https://github.com/0SunnyBoy/climaprev/blob/064444b2fd07bc839364060bd8e99a45ccfc2461/docs/operacoes/refatoracao-controle-d7-2026-10-30.md).
 
 ## Estado consolidado
 
@@ -46,8 +60,8 @@ O protocolo e os hashes congelados do piloto foram preservados. A ampliação p�
 
 ## Retomada segura
 
-Ler [manual do piloto](../operacoes/piloto-tecnico-observacoes-restauradas-2026-10-30.md) antes de operar a coleta. Usar protocolo-v5, E1 v5, calendário semente, extensões, `pilot-ledger.sqlite` e `pilot-archives/` da pasta `.report-work/inmet-browser-2026-10-30/`. Auditar com `audit_quota_progress`; extensões devem ser futuras, salvas antes da execução, e apenas para pares abaixo da cota. Não contar preflight nem reabrir reservas falhadas. Preservar alterações de outras tarefas e originais observacionais.
+Ler [manual do piloto](https://github.com/0SunnyBoy/climaprev/blob/064444b2fd07bc839364060bd8e99a45ccfc2461/docs/operacoes/piloto-tecnico-observacoes-restauradas-2026-10-30.md) antes de operar a coleta. Usar protocolo-v5, E1 v5, calendário semente, extensões, `pilot-ledger.sqlite` e `pilot-archives/` da pasta `.report-work/inmet-browser-2026-10-30/`. Auditar com `audit_quota_progress`; extensões devem ser futuras, salvas antes da execução, e apenas para pares abaixo da cota. Não contar preflight nem reabrir reservas falhadas. Preservar alterações de outras tarefas e originais observacionais.
 
 ## Evidências e histórico
 
-[Entrega e qualificação 14/7](../operacoes/horizonte-14-consulta-7-2026-10-30.md) · [Ferramentas analíticas](../operacoes/frente-2-prioridades-4-1-2-3-2026-10-30.md) · [Checkpoints anteriores](CONTEXTO-REGISTROS-ATE-2026-10-30.md)
+[Entrega e qualificação 14/7](https://github.com/0SunnyBoy/climaprev/blob/064444b2fd07bc839364060bd8e99a45ccfc2461/docs/operacoes/horizonte-14-consulta-7-2026-10-30.md) · [Ferramentas analíticas](https://github.com/0SunnyBoy/climaprev/blob/064444b2fd07bc839364060bd8e99a45ccfc2461/docs/operacoes/frente-2-prioridades-4-1-2-3-2026-10-30.md) · [Checkpoints anteriores](https://github.com/0SunnyBoy/climaprev/blob/064444b2fd07bc839364060bd8e99a45ccfc2461/docs/contexto/CONTEXTO-REGISTROS-ATE-2026-10-30.md)

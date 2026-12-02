@@ -1,9 +1,11 @@
 <script setup lang="ts">
+import MotionRegion from '@/components/MotionRegion.vue'
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import EmergencyPage from '@/components/EmergencyPage.vue'
 import ForecastResult from '@/components/ForecastResult.vue'
 import QueryForm from '@/components/QueryForm.vue'
 import QueryStatus from '@/components/QueryStatus.vue'
+import ClimateBackdrop from '@/components/ClimateBackdrop.vue'
 import { QueryError, QueryTimeoutError } from '@/services/api'
 import { useRiskQuery } from '@/composables/useRiskQuery'
 import { useLocale, type MessageKey } from '@/composables/useLocale'
@@ -165,6 +167,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
+  <ClimateBackdrop :result-visible="hasResult" />
   <a class="skip-link" :href="page === 'emergency' ? '#emergencia' : '#consulta'">{{ page === 'emergency' ? t('emergencyTitle') : t('skipToQuery') }}</a>
   <header class="masthead">
     <a class="brand" href="/" :aria-label="t('brandAria')" @click="goHome"><span class="brand-mark" aria-hidden="true"><svg class="yin-yang-logo" viewBox="0 0 40 40" focusable="false"><circle cx="20" cy="20" r="18" fill="var(--earth-green)" /><path d="M20 2a18 18 0 0 1 0 36 9 9 0 0 1 0-18 9 9 0 0 0 0-18Z" fill="var(--earth-blue)" /><circle cx="20" cy="11" r="2.5" fill="var(--earth-green)" /><circle cx="20" cy="29" r="2.5" fill="var(--earth-blue)" /></svg></span> ClimaPrev<span class="brand-dot">.</span></a>
@@ -183,8 +186,12 @@ onBeforeUnmount(() => {
         :aria-label="isDark ? t('themeDarkActive') : t('themeLightActive')"
         @click="toggleTheme"
       >
-        <span class="theme-toggle-track" aria-hidden="true"><span class="theme-toggle-thumb">{{ isDark ? '☾' : '☀' }}</span></span>
-        <span class="theme-toggle-text">{{ isDark ? t('dark') : t('light') }}</span>
+        <span class="theme-toggle-track" aria-hidden="true">
+          <span class="theme-toggle-thumb">
+            <span class="theme-toggle-icon theme-toggle-sun">☀</span>
+            <span class="theme-toggle-icon theme-toggle-moon">☾</span>
+          </span>
+        </span>
       </button>
     </div>
   </header>
@@ -200,7 +207,9 @@ onBeforeUnmount(() => {
         <QueryForm ref="formRef" :loading="loading" :cooldown-seconds="cooldownSeconds" @submit="runQuery" @cancel="onCancel" @invalid="onInvalid" @selected="onLocationSelected" />
         <QueryStatus :message="renderedStatusMessage" :role="statusRole" :show-result="hasResult" :cooldown-seconds="cooldownSeconds" />
       </section>
-      <ForecastResult v-if="hasResult && result" :data="result" />
+      <MotionRegion :change-key="hasResult ? 'result' : 'empty'">
+        <ForecastResult v-if="hasResult && result" :data="result" />
+      </MotionRegion>
       <aside class="context-note"><span aria-hidden="true">↳</span><div><h2>{{ t('contextTitle') }}</h2><p>{{ t('contextBody') }}</p></div></aside>
     </div>
     <EmergencyPage v-if="page === 'emergency'" />

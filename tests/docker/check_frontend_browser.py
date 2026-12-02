@@ -15,6 +15,8 @@ from urllib.parse import urlparse
 
 from playwright.sync_api import Dialog, Page, expect, sync_playwright
 
+RISK_ROUTE = re.compile(r"/api/v1/risk(?:\?[^#]*)?$")
+
 MALICIOUS_TEXT = "<img src=x onerror=alert('SYNTHETIC-XSS')>"
 
 
@@ -60,17 +62,41 @@ def _result_payload() -> dict[str, object]:
     }
 
 
+def _select_picker(page: Page, identifier: str, option: str) -> None:
+    summary = page.locator(f"#{identifier}")
+    summary.focus()
+    summary.press("Enter")
+    picker = summary.locator("..")
+    expect(picker).to_have_attribute("open", "")
+    button = picker.get_by_role("button", name=re.compile(option), include_hidden=True)
+    button.focus()
+    button.press("Enter")
+    expect(button).to_have_attribute("aria-pressed", "true")
+    expect(picker).not_to_have_attribute("open")
+    expect(summary).to_be_focused()
+
+
 def _check_accessibility(page: Page) -> None:
     """Run deterministic accessibility smoke checks in the real browser."""
     assert page.locator("html").get_attribute("lang") == "pt-BR"
     assert page.locator("main").count() == 1
     assert page.locator(".skip-link").get_attribute("href") == "#consulta"
     assert page.locator("#consulta").get_attribute("tabindex") == "-1"
-    assert page.locator("label[for='location-mode']").count() == 1
+    expect(page.locator("#location-mode")).to_have_accessible_name(re.compile("Buscar por.*Cidade"))
+    expect(page.locator("#temperature_unit")).to_have_accessible_name(re.compile("Temperatura.*Celsius"))
     assert page.locator("label[for='location_text']").count() == 1
-    assert page.locator("#query-form input, #query-form select").count() == page.locator(
-        "#query-form label[for]"
-    ).count()
+    for field in page.locator("#query-form input").all():
+        identifier = field.get_attribute("id")
+        assert identifier and page.locator(f"label[for='{identifier}']").count() == 1
+    _select_picker(page, "temperature_unit", "Fahrenheit")
+    _select_picker(page, "temperature_unit", "Celsius")
+    summary = page.locator("#location-mode")
+    summary.focus()
+    summary.press("Enter")
+    expect(summary.locator("..")).to_have_attribute("open", "")
+    summary.press("Escape")
+    expect(summary.locator("..")).not_to_have_attribute("open")
+    expect(summary).to_be_focused()
 
     page.locator(".skip-link").focus()
     page.locator(".skip-link").press("Enter")
@@ -155,15 +181,18 @@ def _check_candidate_presentation(page: Page) -> None:
             payload["data_quality"].update(completeness="partial", missing_fields=["humidity_mean_pct"])
             payload["days"][0]["humidity_mean_pct"] = None
             payload["days"][0]["temperature_max"] = value
-            page.unroute("**/api/v1/risk")
-            page.route("**/api/v1/risk", lambda route, _request, data=payload: route.fulfill(
+            page.unroute(RISK_ROUTE)
+            page.route(RISK_ROUTE, lambda route, _request, data=payload: route.fulfill(
                 status=200, content_type="application/json", body=json.dumps(data)))
-            page.select_option("#temperature_unit", unit)
-            with page.expect_response("**/api/v1/risk"):
+            _select_picker(page, "temperature_unit", "Celsius" if unit == "celsius" else "Fahrenheit")
+            with page.expect_response(RISK_ROUTE):
                 page.click("button[type='submit']")
+            toggle = page.locator(".optional-result-summary")
+            if toggle.get_attribute("aria-expanded") != "true":
+                toggle.click()
             expect(page.locator(".conditions strong")).to_contain_text(label)
             expect(page.locator(".official-priority")).to_be_visible()
-            expect(page.locator(".risk-assessment .quality-warning")).to_be_visible()
+            expect(page.locator(".risk-notices .quality-warning")).to_be_visible()
             if page.locator(".day-details").get_attribute("open") is None:
                 page.locator(".day-details summary").click()
             expect(page.locator(".all-measurements")).to_contain_text(
@@ -238,7 +267,7 @@ def check(base_url: str, ca_file: Path | None, executable_path: Path | None) -> 
                 if message.type == "error"
                 else None,
             )
-            page.route("**/api/v1/risk", lambda route: route.fulfill(
+            page.route(RISK_ROUTE, lambda route: route.fulfill(
                 status=200, content_type="application/json", body=json.dumps(_result_payload())
             ))
             page.route("**/api/v1/locations/search**", lambda route: route.fulfill(
@@ -266,13 +295,13 @@ def check(base_url: str, ca_file: Path | None, executable_path: Path | None) -> 
             _check_theme_toggle(page)
             _check_locale_toggle(page)
 
-            page.select_option("#location-mode", "coordinates")
+            _select_picker(page, "location-mode", "Coordenadas")
             page.fill("#latitude", "-1.4558")
             page.fill("#longitude", "-48.4902")
             page.fill("#start_date", datetime.now(UTC).date().isoformat())
             page.click("button[type='submit']")
             page.locator("#result").wait_for(state="visible")
-            result_text = page.locator("#result").inner_text()
+            result_text = page.locator("#result").text_content()
             assert MALICIOUS_TEXT in result_text
             assert page.locator("#result img").count() == 0
             assert page.locator("#result script").count() == 0

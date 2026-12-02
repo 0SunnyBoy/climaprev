@@ -8,6 +8,25 @@ import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
+REFERENCE_URLS = frozenset({
+    "https://www.weather.gov/media/epz/mesonet/CWOP-WMO8.pdf",
+    "https://www.gov.br/mdr/pt-br/centrais-de-conteudo/publicacoes/protecao-e-defesa-civil-sedec/guiapraticodesastres.pdf/@@download/file",
+})
+
+
+def check_reference_urls(source_root: Path) -> None:
+    """Only the reference catalog may contain external navigation URLs."""
+    for path in source_root.rglob("*"):
+        if path.suffix not in {".ts", ".vue"} or path.name.endswith(".test.ts"):
+            continue
+        source = path.read_text(encoding="utf-8")
+        if path.relative_to(source_root).as_posix() == "config/weatherReferences.ts":
+            destinations = re.findall(r"href:\s*['\"]([^'\"]+)['\"]", source)
+            assert len(destinations) == 2 and set(destinations) == REFERENCE_URLS
+            assert set(re.findall(r"https?://[^\s'\"<>]+", source)) == REFERENCE_URLS
+            assert not re.search(r"\b(fetch|XMLHttpRequest|WebSocket|EventSource)\s*\(", source)
+        else:
+            assert "http://" not in source and "https://" not in source, path
 
 
 def _request(url: str) -> tuple[int, str, str]:
@@ -32,7 +51,10 @@ def check_static() -> None:
     assert "eval(" not in source and "new Function(" not in source
     assert "textContent" not in source
     assert not re.search(r"(?:password|secret|api[_-]?key|token)\s*[:=]", index + "\n" + source, re.IGNORECASE)
-    assert "http://" not in source and "https://" not in source
+    check_reference_urls(ROOT / "frontend/src")
+    outlook = (ROOT / "frontend/src/components/WeatherOutlook.vue").read_text(encoding="utf-8")
+    assert ':href="reference.href"' in outlook
+    assert 'target="_blank" rel="noopener noreferrer"' in outlook
     synthetic = "<img src=x onerror=alert('SYNTHETIC-XSS')>"
     assert synthetic not in index + source
     assert json.loads(json.dumps({"name": synthetic}))["name"].startswith("<img")

@@ -27,23 +27,53 @@ function applyTheme(theme: Theme) {
   document.documentElement.dataset.theme = theme
 }
 
+function currentPeriod() {
+  const hour = new Date().getHours()
+  if (hour < 6 || hour >= 19) return 'night'
+  return hour < 17 ? 'day' : 'sunset'
+}
+
 export function useTheme() {
   const theme = ref<Theme>(readStoredTheme() ?? systemTheme())
   let mediaQuery: MediaQueryList | undefined
   let transitionTimer: ReturnType<typeof setTimeout> | undefined
 
+  let periodTimer: ReturnType<typeof setInterval> | undefined
+  let transitionFrame: number | undefined
+
   applyTheme(theme.value)
+  if (typeof document !== 'undefined') document.documentElement.dataset.dayPeriod = currentPeriod()
+
+  function animatePalette(update: () => void) {
+    const root = document.documentElement
+    root.classList.add('theme-transition')
+    if (transitionFrame !== undefined) window.cancelAnimationFrame(transitionFrame)
+    transitionFrame = window.requestAnimationFrame(() => {
+      transitionFrame = undefined
+      update()
+      root.dataset.theme = theme.value
+      if (transitionTimer) clearTimeout(transitionTimer)
+      transitionTimer = setTimeout(() => {
+        root.classList.remove('theme-transition')
+        transitionTimer = undefined
+      }, 700)
+    })
+  }
+
+  function syncDayPeriod() {
+    document.documentElement.dataset.dayPeriod = currentPeriod()
+  }
+
+  function syncPeriod() {
+    if (document.documentElement.dataset.dayPeriod !== currentPeriod()) {
+      animatePalette(syncDayPeriod)
+    }
+  }
 
   function setTheme(nextTheme: Theme, persist = true, animate = false) {
     theme.value = nextTheme
     if (animate && typeof document !== 'undefined' && typeof window !== 'undefined') {
-      document.documentElement.classList.add('theme-transition')
-      window.requestAnimationFrame(() => applyTheme(nextTheme))
-      if (transitionTimer) clearTimeout(transitionTimer)
-      transitionTimer = setTimeout(() => {
-        document.documentElement.classList.remove('theme-transition')
-        transitionTimer = undefined
-      }, 380)
+      animatePalette(syncDayPeriod)
     } else {
       applyTheme(nextTheme)
     }
@@ -64,12 +94,20 @@ export function useTheme() {
   }
 
   onMounted(() => {
-    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return
+    periodTimer = setInterval(syncPeriod, 15_000)
+    document.addEventListener('visibilitychange', syncPeriod)
+    window.addEventListener('focus', syncPeriod)
+    if (typeof window.matchMedia !== 'function') return
     mediaQuery = window.matchMedia('(prefers-color-scheme: dark)')
     mediaQuery.addEventListener('change', followSystemTheme)
   })
 
   onBeforeUnmount(() => {
+    clearInterval(periodTimer)
+    document.removeEventListener('visibilitychange', syncPeriod)
+    window.removeEventListener('focus', syncPeriod)
+    if (transitionFrame !== undefined) window.cancelAnimationFrame(transitionFrame)
+    document.documentElement.classList.remove('theme-transition')
     mediaQuery?.removeEventListener('change', followSystemTheme)
     if (transitionTimer) clearTimeout(transitionTimer)
   })

@@ -241,7 +241,10 @@ async def test_returns_complete_celsius_risk_contract_and_propagates_request_id(
 
     assert response.status_code == 200, response.text
     assert response.headers["x-request-id"] == "request-123"
-    assert response.json() == {
+    body = response.json()
+    assert body.pop("weather_outlook") is None
+    assert body == {
+        "weather_notices": [],
         "request_id": "request-123",
         "location": {
             "name": "Sao Paulo",

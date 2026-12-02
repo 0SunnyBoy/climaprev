@@ -1,11 +1,20 @@
 import { mount, shallowMount, flushPromises } from '@vue/test-utils'
-import { describe, expect, it, vi } from 'vitest'
+import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest'
 import App from './App.vue'
 import QueryForm from '@/components/QueryForm.vue'
 import QueryStatus from '@/components/QueryStatus.vue'
 import { useLocale } from '@/composables/useLocale'
 import { emptyQueryForm } from '@/types/query'
 import { QueryError } from '@/services/api'
+
+beforeAll(() => {
+  vi.stubGlobal('matchMedia', vi.fn((query: string) => ({
+    matches: false, media: query, onchange: null,
+    addEventListener: vi.fn(), removeEventListener: vi.fn(),
+    addListener: vi.fn(), removeListener: vi.fn(), dispatchEvent: vi.fn(),
+  })))
+})
+afterAll(() => vi.unstubAllGlobals())
 
 const query = vi.hoisted(() => ({ submit: vi.fn(), failure: null as unknown, previous: null as unknown }))
 vi.mock('@/composables/useRiskQuery', async () => {
@@ -96,7 +105,7 @@ describe('idioma da consulta já recebida', () => {
     query.previous = { location: { name: 'Belém' } }
     const wrapper = mount(App, { attachTo: document.body, global: { stubs: { ForecastResult: true } } })
     try {
-      await wrapper.get('#location-mode').setValue('coordinates')
+      await wrapper.get('#location-mode-coordinates').trigger('click')
       await wrapper.get('#latitude').setValue('-1.4558')
       await wrapper.get('#longitude').setValue('-48.4902')
       await wrapper.get('#start_date').setValue('2026-10-20')

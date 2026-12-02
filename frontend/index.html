@@ -7,6 +7,8 @@
     <meta name="description" content="Consulte a previsão do tempo e uma estimativa de risco climático, com fonte e qualidade dos dados." />
     <script>
       (() => {
+        const hour = new Date().getHours()
+        document.documentElement.dataset.dayPeriod = hour < 6 || hour >= 19 ? 'night' : hour < 17 ? 'day' : 'sunset'
         try {
           const stored = localStorage.getItem('climaprev-theme')
           const theme = stored === 'dark' || stored === 'light'
@@ -19,8 +21,13 @@
       })()
     </script>
     <style>
-      html, body { background: #f5f3e9; color: #203b32; }
-      html[data-theme="dark"], html[data-theme="dark"] body { background: #14211e; color: #f5f3e9; }
+      html { background: #A7FAF9; }
+      :root[data-day-period="day"] { background: #A7FAF9; }
+      :root[data-day-period="day"][data-theme="dark"] { background: #2C7885; }
+      :root[data-day-period="sunset"] { background: #E37729; }
+      :root[data-day-period="sunset"][data-theme="dark"] { background: #5E2E0F; }
+      :root[data-day-period="night"] { background: #354F83; }
+      :root[data-day-period="night"][data-theme="dark"] { background: #060D33; }
     </style>
     <title>ClimaPrev · Previsão com contexto</title>
     <link rel="icon" href="data:," />

@@ -59,7 +59,7 @@ function errorFromResponse(response: Response, data: unknown): QueryError {
 export async function queryRisk(payload: RiskQueryPayload, signal?: AbortSignal): Promise<RiskResponse> {
   let response: Response
   try {
-    response = await fetch(apiUrl('/api/v1/risk'), {
+    response = await fetch(apiUrl('/api/v1/risk') + '?include_weather_outlook=true', {
       method: 'POST',
       signal,
       cache: 'no-store',

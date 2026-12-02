@@ -1,6 +1,20 @@
 # Catálogo de implementações e responsabilidades
 
-> **Revisão contextual — 30/10/2026.** [Estado vigente](STATE.md) · [RDP](../contexto/RELATORIO-PENDENCIAS-2026-10-20.md) · [Refatoração e D+7](../operacoes/refatoracao-controle-d7-2026-10-30.md). Versão 0.1.0, janela 14/7, reference-v1 ativa; infraestrutura D+7 separada implementada e desativada. Piloto v5 preservado. Resultados e decisões anteriores neste documento são registros históricos e não qualificam automaticamente novos commits.
+> **Integração na develop — 02/12/2026:** esta entrega reúne o código revisado e sua documentação. A publicação documental anterior na develop2 permanece separada. Qualificação local aprovada; consultar a CI do commit publicado antes de promoção ou deploy.
+
+## Catálogo de entregas — consolidação de 02/12/2026
+
+**Situação em 02/12/2026:** os incrementos de frontend e avisos, seus testes e a refatoração integram esta entrega na develop, sobre a base `064444b2fd07bc839364060bd8e99a45ccfc2461`. A validação local passou; os workflows remotos qualificam o SHA publicado. Esta integração não é deploy, release ou comprovação de melhoria de precisão.
+
+Os componentes de chuva, destaques datados, animação e validação dos campos opcionais estão descritos no incremento local. A classificação reference-v1 e a infraestrutura científica permanecem separadas da camada descritiva.
+
+[Incremento e comportamento](../frontend/incrementos-2026-12-02.md) · [Planejamento atual](../planejamento/avisos-contextualizados/roadmap.md) · [Estado](../projeto/STATE.md) · [Validação](../operacoes/validacao-incrementos-2026-12-02.md)
+
+## Referência anterior à revisão de dezembro
+
+O texto abaixo preserva a referência anterior. Onde houver versões, contagens ou contratos conflitantes, a consolidação acima e o STATE distinguem o estado local do remoto. Exemplos antigos precisam respeitar a janela14/7 vigente.
+
+> **Revisão contextual — 30/10/2026.** [Estado vigente](STATE.md) · [RDP](../contexto/RELATORIO-PENDENCIAS-2026-10-20.md) · [Refatoração e D+7](https://github.com/0SunnyBoy/climaprev/blob/064444b2fd07bc839364060bd8e99a45ccfc2461/docs/operacoes/refatoracao-controle-d7-2026-10-30.md). Versão 0.1.0, janela 14/7, reference-v1 ativa; infraestrutura D+7 separada implementada e desativada. Piloto v5 preservado. Resultados e decisões anteriores neste documento são registros históricos e não qualificam automaticamente novos commits.
 
 Estado de execução/validações em [STATE](STATE.md), pendências em [RDP](../contexto/RELATORIO-PENDENCIAS-2026-10-20.md). Este catálogo descreve caminhos, sem duplicar checkpoints.
 
@@ -35,20 +49,20 @@ A estrutura preserva independência de frontend/backend no monorepo. Extrações
 
 ## Frente 2 — preparação científica em 28/10/2026
 
-`tools/experimental_equivalence.py` valida contratos declarados de medições e é consultado pelo pareamento de chuva. `tools/experimental_criteria.py` recebe critérios explícitos/evidências e retorna diagnóstico, sem cálculo de intervalos ou promoção. `experimental_comparison.py` explicita controles por estrato. Ver [relatório da rodada](../operacoes/frente-2-ordens-1-a-4-2026-10-28.md). Incremento local, 815 testes backend e mypy 85 módulos/Ruff aprovados; ordens científicas 1 a 4 seguem parcialmente dependentes de decisões.
+`tools/experimental_equivalence.py` valida contratos declarados de medições e é consultado pelo pareamento de chuva. `tools/experimental_criteria.py` recebe critérios explícitos/evidências e retorna diagnóstico, sem cálculo de intervalos ou promoção. `experimental_comparison.py` explicita controles por estrato. Ver [relatório da rodada](https://github.com/0SunnyBoy/climaprev/blob/064444b2fd07bc839364060bd8e99a45ccfc2461/docs/operacoes/frente-2-ordens-1-a-4-2026-10-28.md). Incremento local, 815 testes backend e mypy 85 módulos/Ruff aprovados; ordens científicas 1 a 4 seguem parcialmente dependentes de decisões.
 
 ## Preparação reproduzível da Frente 2 — 28/10/2026
 
-`tools/experimental_preparation.py` reconcilia catálogo/versão histórica, prepara calendários desativados e verifica partições/embargos/congelamento antes das emissões de confirmação. `experimental_campaign.py` congela e encaminha inicialização explícita aos modelos compatíveis. `experimental_criteria.py` admite condição de precisão para intervalos de extremos e suporte previsto. Nenhum componente ativa campanha ou demonstra independência sozinho. Ver [relatório de preparação](../operacoes/preparacao-frente-2-etapas-1-a-4-2026-10-28.md).
+`tools/experimental_preparation.py` reconcilia catálogo/versão histórica, prepara calendários desativados e verifica partições/embargos/congelamento antes das emissões de confirmação. `experimental_campaign.py` congela e encaminha inicialização explícita aos modelos compatíveis. `experimental_criteria.py` admite condição de precisão para intervalos de extremos e suporte previsto. Nenhum componente ativa campanha ou demonstra independência sozinho. Ver [relatório de preparação](https://github.com/0SunnyBoy/climaprev/blob/064444b2fd07bc839364060bd8e99a45ccfc2461/docs/operacoes/preparacao-frente-2-etapas-1-a-4-2026-10-28.md).
 
 ## Continuidade multivariável da Frente 2 — 28/10/2026
 
-`tools/experimental_observations.py` acrescenta temperatura/umidade horárias declaradas e prontidão por janela, sem alterar o importador histórico congelado. `tools/experimental_multivariable.py` pareia janelas exatas por alvo e compara casos comuns contra denominador planejado, com exclusões e sem promoção. Ambos têm identidade congelada no pipeline experimental. 845 testes backend/mypy 88 módulos/Ruff aprovados; ver [relatório](../operacoes/continuidade-frente-2-etapas-1-a-4-2026-10-28.md).
+`tools/experimental_observations.py` acrescenta temperatura/umidade horárias declaradas e prontidão por janela, sem alterar o importador histórico congelado. `tools/experimental_multivariable.py` pareia janelas exatas por alvo e compara casos comuns contra denominador planejado, com exclusões e sem promoção. Ambos têm identidade congelada no pipeline experimental. 845 testes backend/mypy 88 módulos/Ruff aprovados; ver [relatório](https://github.com/0SunnyBoy/climaprev/blob/064444b2fd07bc839364060bd8e99a45ccfc2461/docs/operacoes/continuidade-frente-2-etapas-1-a-4-2026-10-28.md).
 
 ## Integração offline e contratos verificados — 28/10/2026
 
-`experimental_evaluation.py` integra arquivos explícitos verificados, CSV e relatórios por horizonte, com escrita exclusiva, identidades de pipeline e sem baseline horária fabricada. `qualify_primary_pilot` em `experimental_preparation.py` verifica prontidão da chuva sem ativar calendários. Correção oficial em `experimental_observations.py`: temperatura média horária; umidade sem agregação instantânea comprovada. 858 testes backend/mypy 89 módulos/Ruff aprovados. [Relatório](../operacoes/frente-2-etapas-1-a-5-2026-10-28.md).
+`experimental_evaluation.py` integra arquivos explícitos verificados, CSV e relatórios por horizonte, com escrita exclusiva, identidades de pipeline e sem baseline horária fabricada. `qualify_primary_pilot` em `experimental_preparation.py` verifica prontidão da chuva sem ativar calendários. Correção oficial em `experimental_observations.py`: temperatura média horária; umidade sem agregação instantânea comprovada. 858 testes backend/mypy 89 módulos/Ruff aprovados. [Relatório](https://github.com/0SunnyBoy/climaprev/blob/064444b2fd07bc839364060bd8e99a45ccfc2461/docs/operacoes/frente-2-etapas-1-a-5-2026-10-28.md).
 
 ## Refatoração e controle D+7 — 30/10/2026
 
-`experimental_d7_control.py` coordena protocolo/calendário/execução; `experimental_d7_archive.py` preserva corpo HTTP original e deriva recorte para o adaptador; `experimental_d7_ledger.py` registra reservas e impede concorrência com o piloto ativo. Handler de validação compartilhado, catálogo numérico do cache e construtor de consulta frontend únicos. [Resultado e segunda revisão](../operacoes/refatoracao-controle-d7-2026-10-30.md).
+`experimental_d7_control.py` coordena protocolo/calendário/execução; `experimental_d7_archive.py` preserva corpo HTTP original e deriva recorte para o adaptador; `experimental_d7_ledger.py` registra reservas e impede concorrência com o piloto ativo. Handler de validação compartilhado, catálogo numérico do cache e construtor de consulta frontend únicos. [Resultado e segunda revisão](https://github.com/0SunnyBoy/climaprev/blob/064444b2fd07bc839364060bd8e99a45ccfc2461/docs/operacoes/refatoracao-controle-d7-2026-10-30.md).
