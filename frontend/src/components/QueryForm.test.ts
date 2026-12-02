@@ -14,7 +14,7 @@ describe('acessibilidade do formulário de consulta', () => {
     vi.setSystemTime(new Date('2026-12-31T12:00:00Z'))
     const wrapper = mount(QueryForm, { attachTo: document.body, props: { loading: false, cooldownSeconds: 0 } })
     try {
-      await wrapper.get('#location-mode').setValue('coordinates')
+      await wrapper.get('#location-mode-coordinates').trigger('click')
       await wrapper.get('#latitude').setValue('-1')
       await wrapper.get('#longitude').setValue('-48')
       await wrapper.get('#start_date').setValue(start)
@@ -34,7 +34,7 @@ describe('acessibilidade do formulário de consulta', () => {
     try {
       expect(wrapper.get('#start_date').attributes('min')).toBe('2026-12-31')
       expect(wrapper.get('#start_date').attributes('max')).toBe('2027-01-13')
-      await wrapper.get('#location-mode').setValue('coordinates')
+      await wrapper.get('#location-mode-coordinates').trigger('click')
       await wrapper.get('#latitude').setValue('-1')
       await wrapper.get('#longitude').setValue('-48')
       await wrapper.get('#start_date').setValue('2026-12-31')

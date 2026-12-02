@@ -4,6 +4,7 @@ import { execFileSync } from 'node:child_process'
 import { createHash, X509Certificate } from 'node:crypto'
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { get } from 'node:https'
+import { dirname } from 'node:path'
 import process from 'node:process'
 import { pathToFileURL } from 'node:url'
 
@@ -31,6 +32,20 @@ const browser = await chromium.launch({
 })
 const compose = ['compose', '-f', 'tests/docker/decoupling/compose.yaml']
 const docker = (...args) => execFileSync('docker', [...compose, ...args], { encoding: 'utf8' })
+async function selectLocationMode(page, mode) {
+  const summary = page.locator('#location-mode')
+  await summary.focus()
+  await summary.press('Enter')
+  const button = summary.locator('..').getByRole('button', {
+    name: mode === 'coordinates' ? 'Coordenadas' : 'Cidade', exact: true,
+  })
+  await button.focus()
+  await button.press('Enter')
+  assert.equal(await summary.locator('..').getAttribute('open'), null)
+  assert.equal(await page.evaluate(() => document.activeElement?.id), 'location-mode')
+}
+const isRiskResponse = response => new URL(response.url()).pathname === '/api/v1/risk'
+  && response.request().method() === 'POST'
 const checks = []
 let providerStopped = false
 let apiStopped = false
@@ -46,7 +61,7 @@ try {
     const response = await page.goto('https://localhost:8445/', { waitUntil: 'networkidle' })
     assert.equal(response.status(), 200)
     assert.match(response.headers()['content-security-policy'], /connect-src 'self' https:\/\/localhost:8446/)
-    await page.selectOption('#location-mode', 'coordinates')
+    await selectLocationMode(page, 'coordinates')
     await page.fill('#latitude', latitude)
     await page.fill('#longitude', '-48.4902')
     await page.fill('#start_date', day)
@@ -74,7 +89,7 @@ try {
   assert.deepEqual(invalid, [{ status: 422, code: 'INVALID_PERIOD' }, { status: 422, code: 'INVALID_PERIOD' }])
   checks.push('UI date bounds match fourteen-date UTC window (seven dates per query); API rejects past/outside dates as 422')
   // Exercise geocoding through the actual FastAPI endpoint too.
-  await page.selectOption('#location-mode', 'city')
+  await selectLocationMode(page, 'city')
   await page.fill('#location_text', 'Belem')
   await page.locator('.location-suggestion').first().waitFor()
   await page.locator('#location_text').press('ArrowDown')
@@ -88,11 +103,10 @@ try {
   await page.locator('#location_text').press('Enter')
   assert.equal(await page.locator('#location_text').getAttribute('aria-expanded'), 'false')
   checks.push('city suggestions support arrow/Enter/Escape with valid ARIA state')
-  await page.selectOption('#location-mode', 'coordinates')
+  await selectLocationMode(page, 'coordinates')
   await page.fill('#latitude', '-1.4558')
   await page.fill('#longitude', '-48.4902')
-  const success = page.waitForResponse(r => r.url() === 'https://localhost:8446/api/v1/risk'
-    && r.request().method() === 'POST')
+  const success = page.waitForResponse(isRiskResponse)
   await page.click('button[type=submit]')
   const successful = await success
   assert.equal(successful.status(), 200)
@@ -164,8 +178,7 @@ try {
   docker('stop', '-t', '1', 'provider')
   providerStopped = true
   await prepare('-2.1234')
-  const failed = page.waitForResponse(r => r.url() === 'https://localhost:8446/api/v1/risk'
-    && r.request().method() === 'POST')
+  const failed = page.waitForResponse(isRiskResponse)
   await page.click('button[type=submit]')
   assert.equal((await failed).status(), 503)
   await page.locator('#query-status[role=alert]').waitFor()
@@ -206,8 +219,9 @@ try {
   apiStopped = false
   assert.deepEqual(errors, [])
   assert.deepEqual(await context.cookies(), [])
-  mkdirSync('docs/operacoes/evidence', { recursive: true })
-  writeFileSync('docs/operacoes/evidence/desacoplamento-browser-2026-10-20.json', JSON.stringify({
+  const evidencePath = process.env.CLIMAPREV_BROWSER_EVIDENCE_PATH || 'artifacts/decoupling-browser.json'
+  mkdirSync(dirname(evidencePath), { recursive: true })
+  writeFileSync(evidencePath, JSON.stringify({
     status: 'passed', checks, origins: ['https://localhost:8445', 'https://localhost:8446'],
     untrustedOrigin: 'https://localhost:8447', browserVersion: browser.version(),
     tlsBrowserTrust: 'process-scoped explicit leaf SPKI pin; Node checks chain/hostname separately',

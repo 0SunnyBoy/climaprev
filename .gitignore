@@ -44,3 +44,5 @@ Desktop.ini
 /.report-work/
 
 /entregaveis/
+# Reproducible validation outputs; dated evidence in docs is preserved.
+/artifacts/

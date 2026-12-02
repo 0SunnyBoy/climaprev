@@ -1,5 +1,5 @@
 import { mount } from '@vue/test-utils'
-import { afterEach, describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import RiskSummary from './RiskSummary.vue'
 import OfficialAlerts from './OfficialAlerts.vue'
 import { useLocale, type MessageKey } from '@/composables/useLocale'
@@ -37,7 +37,7 @@ describe('entrega de todas as condições de risco à tela', () => {
         expect(wrapper.get('.conditions strong').text()).not.toContain(condition.type)
         expect(wrapper.get('.conditions strong').text()).toContain(t(labels[condition.type]!))
         expect(wrapper.get('.conditions strong').text()).toContain(String(condition.value))
-        expect(wrapper.get('.conditions p').text().length).toBeGreaterThan(10)
+        expect(wrapper.get('.conditions .condition-reason').text().length).toBeGreaterThan(10)
         if (condition.unit === 'celsius') expect(wrapper.get('.conditions strong').text()).toContain('°C')
       } finally { wrapper.unmount() }
     })
@@ -131,4 +131,53 @@ describe('apresentação da estratégia candidata aceita', () => {
       } finally { wrapper.unmount() }
     })
   }
+})
+
+
+describe('avisos no resumo enxuto', () => {
+  for (const locale of ['pt-BR', 'en'] as const) {
+    it(`mantém avisos essenciais fora dos detalhes recolhidos em ${locale}`, () => {
+      const { setLocale, t } = useLocale()
+      setLocale(locale)
+      const wrapper = mount(RiskSummary, { props: { risk: risk([]),
+        overview: { level: 'high', source: 'official_alert', peak_days: [] }, completeness: 'partial' } })
+      try {
+        expect(wrapper.get('.optional-result-summary').attributes('aria-expanded')).toBe('false')
+        expect(wrapper.get('.risk-section .official-priority').text()).toBe(t('officialRiskPriority'))
+        expect(wrapper.get('.risk-section .risk-notices .quality-warning').text()).toBe(t('incompleteData'))
+        expect(wrapper.get('.risk-section .risk-explanation').text()).toBe(t('riskExplanation'))
+        expect(wrapper.find('.quality-line').exists()).toBe(false)
+      } finally { wrapper.unmount() }
+    })
+
+    it(`reserva dados completos aos detalhes e permite abri-los em ${locale}`, async () => {
+      vi.stubGlobal('matchMedia', () => ({ matches: true }))
+      const { setLocale, t } = useLocale()
+      setLocale(locale)
+      const wrapper = mount(RiskSummary, { props: { risk: risk([]),
+        overview: { level: 'low', source: 'forecast_heuristic', peak_days: [] }, completeness: 'complete' } })
+      try {
+        expect(wrapper.find('.risk-section .quality-line').exists()).toBe(false)
+        expect(wrapper.get('.optional-result-body .quality-line').text()).toBe(t('completeData'))
+        expect(wrapper.find('.official-priority').exists()).toBe(false)
+        expect(wrapper.find('.quality-warning').exists()).toBe(false)
+        expect(wrapper.get('.risk-explanation').text()).toBe(t('riskExplanation'))
+        await wrapper.get('.optional-result-summary').trigger('click')
+        expect(wrapper.get('.optional-result-summary').attributes('aria-expanded')).toBe('true')
+        await wrapper.get('.optional-result-summary').trigger('click')
+        expect(wrapper.get('.optional-result-summary').attributes('aria-expanded')).toBe('false')
+      } finally { wrapper.unmount(); vi.unstubAllGlobals() }
+    })
+  }
+
+  it('mantém prioridade oficial mesmo sem dados suficientes para a estimativa', () => {
+    const wrapper = mount(RiskSummary, { props: { risk: risk([]),
+      overview: { level: 'high', source: 'official_alert', peak_days: [] }, completeness: 'unavailable' } })
+    try {
+      expect(wrapper.find('.risk-level').exists()).toBe(false)
+      expect(wrapper.get('.quality-warning').text()).toBe(useLocale().t('insufficientData'))
+      expect(wrapper.find('.risk-section .official-priority').exists()).toBe(true)
+      expect(wrapper.find('.quality-line').exists()).toBe(false)
+    } finally { wrapper.unmount() }
+  })
 })

@@ -96,7 +96,37 @@ export interface OfficialAlerts {
   items: OfficialAlert[]
 }
 
+export interface WeatherNotice {
+  date: string
+  type: 'rain'
+  likelihood: 'possible' | 'likely'
+  probability_max_pct: number | null
+  precipitation_sum_mm: number | null
+  precipitation_max_hourly_mm: number | null
+  basis: string[]
+  message: string
+  policy_version: 'weather-notices-v1'
+}
+
+export interface MeasurementPeak {
+  metric: string
+  value: number
+  unit: string
+  band: string
+  dates: string[]
+  valid_days: number
+  reference: string
+}
+
+export interface WeatherOutlook {
+  policy_version: 'weather-outlook-v1'
+  total_days: number
+  peaks: MeasurementPeak[]
+}
+
 export interface RiskResponse {
+  weather_outlook?: WeatherOutlook | null
+  weather_notices?: WeatherNotice[]
   request_id: string
   location: Location
   period: ForecastPeriod

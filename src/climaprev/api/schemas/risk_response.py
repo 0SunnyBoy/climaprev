@@ -5,9 +5,11 @@ from __future__ import annotations
 from datetime import date, datetime
 from typing import Literal
 
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 from climaprev.application.query_result import RiskQueryResult
+from climaprev.application.weather_notices import rain_notices
+from climaprev.application.weather_outlook import measurement_peaks
 from climaprev.domain.models import RiskOverview
 from climaprev.domain.units import TemperatureUnit
 
@@ -94,7 +96,37 @@ class SourceResponse(BaseModel):
     fetched_at: datetime
 
 
+class WeatherNoticeResponse(BaseModel):
+    date: date
+    type: Literal["rain"]
+    likelihood: Literal["possible", "likely"]
+    probability_max_pct: float | None
+    precipitation_sum_mm: float | None
+    precipitation_max_hourly_mm: float | None
+    basis: list[str]
+    message: str
+    policy_version: Literal["weather-notices-v1"]
+
+
+class MeasurementPeakResponse(BaseModel):
+    metric: str
+    value: float
+    unit: str
+    band: str
+    dates: list[date]
+    valid_days: int
+    reference: str
+
+
+class WeatherOutlookResponse(BaseModel):
+    policy_version: Literal["weather-outlook-v1"] = "weather-outlook-v1"
+    total_days: int
+    peaks: list[MeasurementPeakResponse]
+
+
 class RiskQueryResponse(BaseModel):
+    weather_outlook: WeatherOutlookResponse | None = None
+    weather_notices: list[WeatherNoticeResponse] = Field(default_factory=list)
     request_id: str
     location: LocationResponse
     period: PeriodResponse
@@ -108,13 +140,20 @@ class RiskQueryResponse(BaseModel):
     disclaimer: str
 
     @classmethod
-    def from_result(cls, result: RiskQueryResult, request_id: str) -> RiskQueryResponse:
+    def from_result(
+        cls, result: RiskQueryResult, request_id: str, *, include_weather_outlook: bool = False,
+    ) -> RiskQueryResponse:
         overview = result.risk_overview or RiskOverview(
             level=result.forecast_risk.level,
             source="forecast_heuristic",
             peak_days=result.forecast_risk.peak_days,
         )
         return cls.model_validate({
+            "weather_outlook": {
+                "total_days": result.period.days,
+                "peaks": measurement_peaks(result.days, result.temperature_unit),
+            } if include_weather_outlook else None,
+            "weather_notices": rain_notices(result.days) if include_weather_outlook else (),
             "request_id": request_id,
             "location": result.location,
             "period": {"start_date": result.period.start, "end_date": result.period.end},

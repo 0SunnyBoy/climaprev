@@ -31,6 +31,35 @@ const dayFields = [
   'precipitation_max_hourly_mm', 'wind_max_kmh', 'wind_gust_max_kmh', 'weather_code',
 ] as const
 
+export function isWeatherOutlook(value: unknown): boolean {
+  if (value === undefined || value === null) return true
+  if (!isRecord(value) || value.policy_version !== 'weather-outlook-v1'
+    || !isNumber(value.total_days) || !Number.isInteger(value.total_days)
+    || value.total_days < 1 || value.total_days > 7 || !Array.isArray(value.peaks)) return false
+  const total = value.total_days
+  return value.peaks.length <= 7 && value.peaks.every((peak) => isRecord(peak)
+    && isText(peak.metric) && isNumber(peak.value) && isText(peak.unit)
+    && ['none', 'light', 'moderate', 'strong', 'very_strong', 'below_attention',
+      'attention', 'danger', 'extreme', 'descriptive'].includes(String(peak.band))
+    && ['wmo-guide8', 'inmet-guidance', 'descriptive'].includes(String(peak.reference))
+    && Array.isArray(peak.dates) && peak.dates.length > 0 && peak.dates.length <= total
+    && peak.dates.every(isTimestamp) && isNumber(peak.valid_days)
+    && Number.isInteger(peak.valid_days) && peak.valid_days >= peak.dates.length
+    && peak.valid_days <= total)
+}
+
+export function isWeatherNotice(value: unknown): boolean {
+  return isRecord(value) && isTimestamp(value.date) && value.type === 'rain'
+    && ['possible', 'likely'].includes(String(value.likelihood))
+    && (value.probability_max_pct === null || (isNumber(value.probability_max_pct)
+      && value.probability_max_pct >= 0 && value.probability_max_pct <= 100))
+    && ['precipitation_sum_mm', 'precipitation_max_hourly_mm'].every((key) =>
+      value[key] === null || (isNumber(value[key]) && value[key] >= 0))
+    && isStringArray(value.basis) && value.basis.length > 0
+    && value.basis.every((basis) => ['probability', 'daily_amount', 'hourly_amount', 'weather_code'].includes(basis))
+    && isText(value.message) && value.policy_version === 'weather-notices-v1'
+}
+
 export function isRiskResponse(data: unknown): data is RiskResponse {
   if (!isRecord(data)) return false
   const location = data.location
@@ -40,7 +69,10 @@ export function isRiskResponse(data: unknown): data is RiskResponse {
   const quality = data.data_quality
   const source = data.source
   const alerts = data.official_alerts
-  return isText(data.request_id) && isText(data.disclaimer)
+  return isWeatherOutlook(data.weather_outlook)
+    && (data.weather_notices === undefined || (Array.isArray(data.weather_notices)
+      && data.weather_notices.every(isWeatherNotice)))
+    && isText(data.request_id) && isText(data.disclaimer)
     && isRecord(location) && ['name', 'timezone', 'source'].every((key) => isText(location[key]))
     && isNumber(location.latitude) && isNumber(location.longitude)
     && isRecord(period) && isTimestamp(period.start_date) && isTimestamp(period.end_date)

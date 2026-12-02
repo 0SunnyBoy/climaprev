@@ -1,6 +1,20 @@
 # Restrições funcionais, técnicas e de informação
 
-> **Revisão contextual — 30/10/2026.** [Estado vigente](../projeto/STATE.md) · [RDP](../contexto/RELATORIO-PENDENCIAS-2026-10-20.md) · [Refatoração e D+7](refatoracao-controle-d7-2026-10-30.md). Versão 0.1.0, janela 14/7, reference-v1 ativa; infraestrutura D+7 separada implementada e desativada. Piloto v5 preservado. Resultados e decisões anteriores neste documento são registros históricos e não qualificam automaticamente novos commits.
+> **Integração na develop — 02/12/2026:** esta entrega reúne o código revisado e sua documentação. A publicação documental anterior na develop2 permanece separada. Qualificação local aprovada; consultar a CI do commit publicado antes de promoção ou deploy.
+
+## Limites atuais — consolidação de 02/12/2026
+
+**Situação em 02/12/2026:** os incrementos de frontend e avisos, seus testes e a refatoração integram esta entrega na develop, sobre a base `064444b2fd07bc839364060bd8e99a45ccfc2461`. A validação local passou; os workflows remotos qualificam o SHA publicado. Esta integração não é deploy, release ou comprovação de melhoria de precisão.
+
+Intensidade não é risco local, probabilidade não é volume, médias diárias não substituem séries horárias. Campos nulos não viram zero. Sem percentuais de confiança inventados, onda de calor por um valor isolado ou alagamento inferido só por chuva. Leitor de tela, dependências e operação contínua permanecem pendentes.
+
+[Incremento e comportamento](../frontend/incrementos-2026-12-02.md) · [Planejamento atual](../planejamento/avisos-contextualizados/roadmap.md) · [Estado](../projeto/STATE.md) · [Validação](../operacoes/validacao-incrementos-2026-12-02.md)
+
+## Referência anterior à revisão de dezembro
+
+O texto abaixo preserva a referência anterior. Onde houver versões, contagens ou contratos conflitantes, a consolidação acima e o STATE distinguem o estado local do remoto. Exemplos antigos precisam respeitar a janela14/7 vigente.
+
+> **Revisão contextual — 30/10/2026.** [Estado vigente](../projeto/STATE.md) · [RDP](../contexto/RELATORIO-PENDENCIAS-2026-10-20.md) · [Refatoração e D+7](https://github.com/0SunnyBoy/climaprev/blob/064444b2fd07bc839364060bd8e99a45ccfc2461/docs/operacoes/refatoracao-controle-d7-2026-10-30.md). Versão 0.1.0, janela 14/7, reference-v1 ativa; infraestrutura D+7 separada implementada e desativada. Piloto v5 preservado. Resultados e decisões anteriores neste documento são registros históricos e não qualificam automaticamente novos commits.
 
 Prazo do serviço público: padrão 7 s e máximo configurável 8 s; cliente 10 s. Cleanup é cooperativo; parsing/transporte/rate limit anteriores ao serviço ficam fora. Horizonte de 14 dias não ativado. [Estado](../projeto/STATE.md).
 
