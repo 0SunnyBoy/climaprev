@@ -29,3 +29,7 @@ O fingerprint do contrato legado da API desacoplada continua sendo verificado ap
 ## O que não foi demonstrado
 
 Não houve ganho preditivo comprovado, campanha encerrada, confirmação da candidate-1, calibração de probabilidade, prova de dano/ausência de dano, homologação de produção ou nova validação física da placa. Dependências, performance e distribuição/licença permanecem sujeitas a checks próprios. Nenhum dado experimental reservado foi aberto para escolher parâmetros.
+
+## Revisão integral posterior
+
+Após os checks de escopo acima, a regressão integral passou com 1.242 testes Python, mais 73 do frontend; Ruff global e mypy global também passaram. Isso não libera a integração: o audit npm reportou alto/crítico e dois contratos de aceitação frontend falharam. [Parecer completo, evidências e bloqueios](revisao-qualidade-2026-12-02.md).

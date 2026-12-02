@@ -23,7 +23,7 @@ Atualização documental:02/12/2026. [Índice](../README.md) · [Roadmap](ROADMA
 
 [Incremento local](../frontend/incrementos-2026-12-02.md) · [Checks e limites](../operacoes/validacao-incrementos-2026-12-02.md) · [Parâmetros](../parametros-meteorologicos.md).
 
-Build e execução local não equivalem à CI no commit remoto.52 avisos de estilo permanecem na última execução de lint; leitor de tela real, benchmark e audit de dependências ainda exigem checks próprios. As contagens antigas de 1.170/1.207 testes são históricas e não foram repetidas integralmente nesta rodada.
+Revisão posterior de qualidade: **1.242 testes Python integrais e 73 testes frontend passaram**, assim como build, Ruff e mypy. Permanecem 52 avisos de estilo. **Integração funcional na develop ainda reprovada:** audit npm com alto/crítico e dois contratos de aceitação do frontend falham. Leitor de tela real, benchmark e demais gates de segurança do SHA candidato continuam pendentes. [Parecer e critérios de liberação](../operacoes/revisao-qualidade-2026-12-02.md).
 
 ## Direção e fronteiras
 
