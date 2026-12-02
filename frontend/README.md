@@ -61,3 +61,9 @@ O resumo mostra os avisos informativos `weather_notices` recebidos da API, sem c
 ## Destaques datados por medição
 
 `weather_outlook` mostra picos horários de precipitação e rajadas, inclusive faixas de menor intensidade, com todas as datas empatadas. Outras medições e fontes ficam recolhidas. Não se faz média entre dias para esconder picos, nem se atribui uma escala oficial de risco à temperatura absoluta ou umidade média. Veja [fontes e adaptações](../docs/weather-notices.md).
+
+## Qualidade e refatoração — 02/12/2026
+
+Node.js >=22. O lock auditado ficou sem vulnerabilidades; build, 86 testes e ESLint com zero avisos passaram. `vue-tsc` 3.3.14 e overrides restritos de `js-beautify` (editorconfig 4.0.2/glob 15.0.0) corrigem a cadeia de desenvolvimento; reavaliar os overrides quando o upstream atualizar.
+
+Rolagem compartilhada em `usePanelScroll`, ícone isolado e datas de condições calculadas reativamente reduzem responsabilidades repetidas. Os gates verificam os controles atuais por teclado e aceitam somente o catálogo conhecido de referências HTTPS. O [relatório final](../docs/operacoes/conclusao-qualidade-refatoracao-2026-12-02.md) registra escopo, evidências e limites.

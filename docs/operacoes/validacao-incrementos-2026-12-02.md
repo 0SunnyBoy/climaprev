@@ -1,5 +1,7 @@
 # Validação local dos incrementos — 02/12/2026
 
+> **Registro da avaliação inicial.** Os bloqueios abaixo foram tratados em uma rodada posterior de 02/12. Consulte o [relatório de conclusão](conclusao-qualidade-refatoracao-2026-12-02.md) para o estado final.
+
 > **Publicação documental na develop2:** a base desta branch é `9fd99b7` (28/10/2026), anterior à develop consultada (`064444b2`, 11/11). Este lote atualiza somente documentação: não sincroniza os commits funcionais entre branches nem instala os incrementos locais. Recursos14/7 e de dezembro são contexto do projeto/cópia de revisão, não uma declaração de disponibilidade no runtime desta branch. A integração funcional e seus checks continuam pendentes.
 
 **Situação em 02/12/2026:** os incrementos de frontend e avisos foram implementados e verificados na cópia local para revisão. A atualização documental não incorpora esses arquivos de código ao GitHub nem os qualifica como release/produção. A referência remota consultada foi `develop@064444b2fd07bc839364060bd8e99a45ccfc2461`. A integração funcional e seus checks no SHA de destino continuam pendentes.

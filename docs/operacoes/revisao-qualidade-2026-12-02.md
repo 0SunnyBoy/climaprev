@@ -1,5 +1,7 @@
 # Revisão de qualidade para integração na develop — 02/12/2026
 
+> **Registro da avaliação inicial.** Os bloqueios abaixo foram tratados em uma rodada posterior de 02/12. Consulte o [relatório de conclusão](conclusao-qualidade-refatoracao-2026-12-02.md) para o estado final.
+
 **Parecer: ainda não integrar o pacote funcional à develop.** A aplicação local passou pelos checks funcionais indicados abaixo, mas há três bloqueios reproduzíveis nos gates de integração. A publicação documental na develop2 não equivale à publicação deste código.
 
 ## Versão e escopo avaliados

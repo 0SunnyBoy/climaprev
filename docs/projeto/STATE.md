@@ -11,7 +11,7 @@ Atualização documental:02/12/2026. [Índice](../README.md) · [Roadmap](ROADMA
 | Frente | Situação |
 |---|---|
 | Base pública de consulta |Janela14/7 e reference-v1 preservadas; sem nova release por documentação |
-| Frontend local |Tema por horário, interface progressiva e avisos essenciais reintegrados;73 testes passaram |
+| Frontend local |Tema por horário, interface progressiva e avisos essenciais reintegrados; 86 testes passaram |
 | Avisos locais/API |Chuva provável, intensidade descritiva e picos com datas/cobertura; modo expandido opcional;227 testes no escopo do backend principal |
 | Distribuição API |Alterações locais separadas e 364 testes no escopo verificado; sem copiar pesquisa/frontend para seu repositório |
 | Embedded |Repositório próprio; não atualizado/gravado nesta rodada; modo compacto preservado para clientes existentes |
@@ -23,7 +23,7 @@ Atualização documental:02/12/2026. [Índice](../README.md) · [Roadmap](ROADMA
 
 [Incremento local](../frontend/incrementos-2026-12-02.md) · [Checks e limites](../operacoes/validacao-incrementos-2026-12-02.md) · [Parâmetros](../parametros-meteorologicos.md).
 
-Revisão posterior de qualidade: **1.242 testes Python integrais e 73 testes frontend passaram**, assim como build, Ruff e mypy. Permanecem 52 avisos de estilo. **Integração funcional na develop ainda reprovada:** audit npm com alto/crítico e dois contratos de aceitação do frontend falham. Leitor de tela real, benchmark e demais gates de segurança do SHA candidato continuam pendentes. [Parecer e critérios de liberação](../operacoes/revisao-qualidade-2026-12-02.md).
+Qualidade local concluída: **1.246 testes Python e 86 testes frontend passaram**, assim como build, Ruff e mypy. ESLint ficou sem erros/avisos e o audit npm zerou. Gates de navegador, segurança HTTP e fluxo HTTPS desacoplado passaram. Imagens API/frontend sem achados altos/críticos na varredura final. **Bloqueios locais resolvidos; apto a formar PR para a develop, sujeito à CI no SHA candidato.** [Relatório de conclusão](../operacoes/conclusao-qualidade-refatoracao-2026-12-02.md).
 
 ## Direção e fronteiras
 

@@ -20,6 +20,8 @@ Revisão: 02/12/2026. A documentação distingue base remota, incremento local v
 
 ## Evidências e história
 
+- [Conclusão da qualidade e refatoração](operacoes/conclusao-qualidade-refatoracao-2026-12-02.md)
+
 - [Parecer de qualidade para a develop](operacoes/revisao-qualidade-2026-12-02.md)
 - [Validação local do incremento](operacoes/validacao-incrementos-2026-12-02.md)
 - [Bloqueio do piloto após formatação](operacoes/piloto-bloqueio-pos-formatacao-2026-11-27.md)

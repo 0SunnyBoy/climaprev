@@ -14,7 +14,7 @@ Em02/12/2026, a cópia local para revisão recebeu novos temas, resultado progre
 
 O planejamento prioriza menos medições no primeiro nível e mais contexto/qualidade. A seleção de até três acontecimentos, a duração horária e novos indicadores continuam propostas. [Planejamento atual](docs/planejamento/avisos-contextualizados/roadmap.md).
 
-[Revisão de qualidade para integração na develop](docs/operacoes/revisao-qualidade-2026-12-02.md): regressão funcional passou; integração ainda bloqueada por dependências e contratos de aceitação.
+[Conclusão do controle de qualidade e refatoração](docs/operacoes/conclusao-qualidade-refatoracao-2026-12-02.md): bloqueios locais resolvidos, regressão aprovada; apto a formar PR para a develop e executar CI no candidato.
 
 ## Executar
 
