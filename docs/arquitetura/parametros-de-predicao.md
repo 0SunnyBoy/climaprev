@@ -1,5 +1,21 @@
 # Parâmetros de predição
 
+> **Publicação documental na develop2:** a base desta branch é `9fd99b7` (28/10/2026), anterior à develop consultada (`064444b2`, 11/11). Este lote atualiza somente documentação: não sincroniza os commits funcionais entre branches nem instala os incrementos locais. Recursos14/7 e de dezembro são contexto do projeto/cópia de revisão, não uma declaração de disponibilidade no runtime desta branch. A integração funcional e seus checks continuam pendentes.
+
+## Parâmetros vigentes — consolidação de 02/12/2026
+
+**Situação em 02/12/2026:** os incrementos de frontend e avisos foram implementados e verificados na cópia local para revisão. A atualização documental não incorpora esses arquivos de código ao GitHub nem os qualifica como release/produção. A referência remota consultada foi `develop@064444b2fd07bc839364060bd8e99a45ccfc2461`. A integração funcional e seus checks no SHA de destino continuam pendentes.
+
+Consulta pública 14/7 preservada; regras reference-v1 não foram reparametrizadas silenciosamente. weather-notices-v1 descreve ocorrência; weather-outlook-v1 descreve intensidade e extremos com datas. Ver a análise de parâmetros para faixas OMM, adaptação INMET e limites temporais.
+
+[Incremento e comportamento](../frontend/incrementos-2026-12-02.md) · [Planejamento atual](../planejamento/avisos-contextualizados/roadmap.md) · [Estado](../projeto/STATE.md) · [Validação](../operacoes/validacao-incrementos-2026-12-02.md)
+
+## Referência anterior à revisão de dezembro
+
+O texto abaixo preserva a referência anterior. Onde houver versões, contagens ou contratos conflitantes, a consolidação acima e o STATE distinguem o estado local do remoto. Exemplos antigos precisam respeitar a janela14/7 vigente.
+
+> **Revisão contextual — 30/10/2026.** [Estado vigente](../projeto/STATE.md) · [RDP](../contexto/RELATORIO-PENDENCIAS-2026-10-20.md) · [Refatoração e D+7](https://github.com/0SunnyBoy/climaprev/blob/064444b2fd07bc839364060bd8e99a45ccfc2461/docs/operacoes/refatoracao-controle-d7-2026-10-30.md). Versão 0.1.0, janela 14/7, reference-v1 ativa; infraestrutura D+7 separada implementada e desativada. Piloto v5 preservado. Resultados e decisões anteriores neste documento são registros históricos e não qualificam automaticamente novos commits.
+
 **Revisão 20/10/2026:** política reference-v1 ativa; sem calibração/promoção. As datas públicas devem estar entre hoje UTC e +6, com no máximo sete dias consecutivos. API valida antes do serviço e calendário acompanha o corte UTC; dias meteorológicos mantêm fuso local. 14 dias apenas planejado. Exemplos com datas fixas abaixo ilustram o contrato e devem ser atualizados para a janela vigente antes da execução. [Estado](../projeto/STATE.md).
 
 Este documento descreve os parâmetros usados pelo Clima Prev para consultar

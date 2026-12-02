@@ -1,21 +1,33 @@
-# ROADMAP — ClimaPrev
+# ROADMAP — sequência vigente
 
-## Ordem vigente
+> **Publicação documental na develop2:** a base desta branch é `9fd99b7` (28/10/2026), anterior à develop consultada (`064444b2`, 11/11). Este lote atualiza somente documentação: não sincroniza os commits funcionais entre branches nem instala os incrementos locais. Recursos14/7 e de dezembro são contexto do projeto/cópia de revisão, não uma declaração de disponibilidade no runtime desta branch. A integração funcional e seus checks continuam pendentes.
 
-O [RDP](../../RELATORIO-PENDENCIAS-2026-10-20.md) mantém a lista detalhada e o [STATE](STATE.md) registra o que foi validado. Não repetir aqui contagens ou SHAs de execução.
+Atualizado em 02/12/2026. [Estado](STATE.md) · [Plano de avisos e qualidade](../planejamento/avisos-contextualizados/roadmap.md)
 
-1. Responsividade local: concluída; acompanhar provedores e regressões. Refatoração transversal/limpeza concluída no lote local, antes de integrar várias fontes.
-2. Acessibilidade auditiva: ensaio manual pendente por indisponibilidade do usuário; não substituído por teste automatizado.
-3. Direção científica aprovada em 23/10; fechar parâmetros de campanha, equivalência instrumental, margens e independência dos dados. [Proposta concreta](../planejamento/reference-candidate-1/parametros-campanha-propostos-2026-10-23.md).
-4. Catálogo e preflight pontual de quatro fontes/modelos em três pontos realizados; fechar identidade de rodada, qualidade e seleção final. [Preflight](../operacoes/coleta-experimental-2026-10-23.md).
-5. Arquivo, coletores, normalização inicial, baseline por adaptador/política, rodada explícita, manifesto/ledger local e pareamento exploratório de chuva implementados. [Entrega de 26/10](../../RELATORIO-IMPLEMENTACAO-2026-10-26.md). Fechar desenho, controle de D+7, equivalência das outras variáveis e acionador antes da campanha; runner permanece desativado.
-6. Comparador exploratório de chuva, baseline diária e elegibilidade implementados; integrar calendário à cobertura global, completar outras variáveis e inferência estatística após fechar o protocolo. [Entrega](../operacoes/comparacao-experimental-2026-10-26.md). Sem novo ganho real calculado ou promoção.
-7. Refinar candidate-1 com ganho demonstrado fora dos dados de ajuste.
-8. Integrar candidata qualificada com rastreabilidade, falhas explícitas e desempenho verificado; promoção não automática.
-9. Definir distribuição aberta, licença e escopo de serviços comerciais, autenticação/quotas e suporte quando aplicável.
+## Implementado e validado localmente
 
-## Critérios transversais
+Interface progressiva, mensagens essenciais, ocorrência de chuva, picos de intensidade/rajadas com datas, referências e modo compacto.73 testes frontend;227 testes no escopo backend principal. Os incrementos ainda precisam de integração funcional e checks no SHA remoto. [Entrega](../frontend/incrementos-2026-12-02.md) · [Validação](../operacoes/validacao-incrementos-2026-12-02.md).
 
-Preservar contrato, política reference-v1 e integridade dos dados. Validar cada mudança com testes/checks apropriados; conferir CI e Security gates do SHA enviado antes de merge. Propostas e bons resultados locais não aprovam produção ou precisão científica.
+## Ordem de evolução do produto
 
-Hospedagem, monitoramento no ambiente definitivo e horizonte de 14 dias continuam adiados. Separação de repositórios não faz parte desta execução. [Histórico](ROADMAP-HISTORICO-ATE-2026-10-20.md).
+1. Integrar/revisar o código local e repetir os checks, incluindo dependências e pendências de lint.
+2. Consolidar a política de avisos: ocorrência, intensidade, atenção, impacto, fonte oficial e qualidade separados.
+3. Selecionar até três acontecimentos relevantes com datas, sem ocultar avisos oficiais ou duplicar sinais do mesmo fenômeno.
+4. Acrescentar início/duração/persistência apenas com séries horárias e semântica compatíveis.
+5. Avaliar qualidade com atualidade, ausência, cobertura e antecedência; confiança numérica só com validação própria.
+6. Incluir baixa umidade, desconforto térmico e UV somente quando esclarecerem uma decisão; validar compreensão e acessibilidade.
+7. Investigar indicadores compostos/modelos aprendidos após base, alvo, baselines e avaliação fora da amostra.
+
+Critérios de aceite, dados, catálogo e métricas estão no [plano detalhado](../planejamento/avisos-contextualizados/roadmap.md). Não há prazo fixado nem autorização implícita de promoção/deploy.
+
+## Fila científica e operacional separada
+
+- Resolver a ausência do conjunto operacional do piloto antes de qualquer contagem/conclusão; não fazer backfill.
+- Manter revisão instrumental, cobertura, partições e incerteza como requisitos próprios.
+- D+7 experimental continua desativado e depende de protocolo/calendário/autorização próprios.
+- Teste auditivo PT/EN, operação contínua, licença/atribuições e hospedagem definitiva continuam pendentes.
+- Sensores, LoRa ativo, aplicativo móvel, notificações e 14 dias na mesma consulta não entram automaticamente neste ciclo.
+
+## Histórico
+
+Os checkpoints anteriores permanecem em [registros até 30/10](https://github.com/0SunnyBoy/climaprev/blob/064444b2fd07bc839364060bd8e99a45ccfc2461/docs/projeto/ROADMAP-REGISTROS-ATE-2026-10-30.md) e no [README de 11/11](README-REGISTRO-2026-11-11.md). Seus resultados não qualificam mudanças posteriores.

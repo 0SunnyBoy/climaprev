@@ -1,11 +1,25 @@
 # Possível Plano de Evolução — ClimaPrev
 
+> **Publicação documental na develop2:** a base desta branch é `9fd99b7` (28/10/2026), anterior à develop consultada (`064444b2`, 11/11). Este lote atualiza somente documentação: não sincroniza os commits funcionais entre branches nem instala os incrementos locais. Recursos14/7 e de dezembro são contexto do projeto/cópia de revisão, não uma declaração de disponibilidade no runtime desta branch. A integração funcional e seus checks continuam pendentes.
+
+## Planejamento vigente — consolidação de 02/12/2026
+
+**Situação em 02/12/2026:** os incrementos de frontend e avisos foram implementados e verificados na cópia local para revisão. A atualização documental não incorpora esses arquivos de código ao GitHub nem os qualifica como release/produção. A referência remota consultada foi `develop@064444b2fd07bc839364060bd8e99a45ccfc2461`. A integração funcional e seus checks no SHA de destino continuam pendentes.
+
+A ordem atual é consolidar avisos/contexto/qualidade antes de ampliar catálogo ou IA. O plano abaixo é histórico e não deve autorizar automaticamente iniciativas fora desse recorte.
+
+[Incremento e comportamento](../frontend/incrementos-2026-12-02.md) · [Planejamento atual](../planejamento/avisos-contextualizados/roadmap.md) · [Estado](../projeto/STATE.md) · [Validação](../operacoes/validacao-incrementos-2026-12-02.md)
+
+## Referência anterior à revisão de dezembro
+
+O texto abaixo preserva a referência anterior. Onde houver versões, contagens ou contratos conflitantes, a consolidação acima e o STATE distinguem o estado local do remoto. Exemplos antigos precisam respeitar a janela14/7 vigente.
+
 <!-- estado-vigente-2026-10-20 -->
-> **Sincronização documental — 20/10/2026.** Documentação de referência: o [STATE vigente](STATE.md) e o [RDP atualizado](../../RELATORIO-PENDENCIAS-2026-10-20.md) definem versão, implementações, prioridades e pendências atuais. Contagens, prioridades e afirmações datadas anteriores permanecem históricas; não comprovam o estado atual nem autorização de ajuste/publicação.
+> **Sincronização documental — 20/10/2026.** Documentação de referência: o [STATE vigente](STATE.md) e o [RDP atualizado](../contexto/RELATORIO-PENDENCIAS-2026-10-20.md) definem versão, implementações, prioridades e pendências atuais. Contagens, prioridades e afirmações datadas anteriores permanecem históricas; não comprovam o estado atual nem autorização de ajuste/publicação.
 
 **Natureza:** plano inicial de evolução. As propostas abaixo não representam
 sozinhas o estado atual; consulte [STATE](STATE.md) e [ROADMAP](ROADMAP.md)
-para o status vigente de 20/10/2026. Itens já implementados
+para o status vigente. Este plano inicial é histórico; 14/7 está implementado e o piloto v5 está agendado até a cota, sem candidata promovida. Itens já implementados
 permanecem aqui como registro da origem do planejamento.
 
 Este documento consolida o plano de evolução da ClimaPrev a partir da análise atual de arquitetura, backend, frontend, segurança, performance, testes e operação.
