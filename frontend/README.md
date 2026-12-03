@@ -1,17 +1,10 @@
 # ClimaPrev — frontend
 
-> **Publicação documental na develop2:** a base desta branch é `9fd99b7` (28/10/2026), anterior à develop consultada (`064444b2`, 11/11). Este lote atualiza somente documentação: não sincroniza os commits funcionais entre branches nem instala os incrementos locais. Recursos14/7 e de dezembro são contexto do projeto/cópia de revisão, não uma declaração de disponibilidade no runtime desta branch. A integração funcional e seus checks continuam pendentes.
+Aplicação Vue 3, TypeScript e Vite que consome a API HTTP/JSON em `/api/v1`. A pasta tem testes, build, Dockerfile, configuração Nginx e Compose próprios. O desenvolvimento local requer Node.js 22 ou superior.
 
-> **Situação em 02/12/2026:** os incrementos de frontend e avisos foram implementados e verificados na cópia local para revisão. A atualização documental não incorpora esses arquivos de código ao GitHub nem os qualifica como release/produção. A referência remota consultada foi `develop@064444b2fd07bc839364060bd8e99a45ccfc2461`. A integração funcional e seus checks no SHA de destino continuam pendentes.
+A `develop2` usa a base `9fd99b7` de 28/10/2026. A atualização desta branch é documental. Os recursos e resultados de testes descritos abaixo se referem à [integração de 02/12/2026 na `develop`](https://github.com/0SunnyBoy/climaprev/commit/5549d88aa7f122e0d62d726b87f1d89e9b8212f5). A disponibilidade desses recursos e a validação na `develop2` seguem pendentes. Consulte o [estado do projeto](../docs/projeto/STATE.md), o [relatório de pendências](../docs/contexto/RELATORIO-PENDENCIAS-2026-10-20.md) e a [validação da integração](../docs/operacoes/conclusao-qualidade-refatoracao-2026-12-02.md).
 
-
-> **Revisão contextual — 30/10/2026.** [Estado vigente](../docs/projeto/STATE.md) · [RDP](../docs/contexto/RELATORIO-PENDENCIAS-2026-10-20.md) · [Refatoração e D+7](https://github.com/0SunnyBoy/climaprev/blob/064444b2fd07bc839364060bd8e99a45ccfc2461/docs/operacoes/refatoracao-controle-d7-2026-10-30.md). Versão 0.1.0, janela 14/7, reference-v1 ativa; infraestrutura D+7 separada implementada e desativada. Piloto v5 preservado. Resultados e decisões anteriores neste documento são registros históricos e não qualificam automaticamente novos commits.
-
-Versão 0.1.0 em desenvolvimento. Estado e validações no [STATE](../docs/projeto/STATE.md), pendências no [RDP](../docs/contexto/RELATORIO-PENDENCIAS-2026-10-20.md). Transporte e validação runtime separados; prazo/cancelamento compartilhado entre busca e consulta. Acessibilidade auditiva continua pendente.
-
-Aplicação Vue/TypeScript independente, que consome a API HTTP/JSON `/api/v1`. Esta pasta contém dependências, testes, build, Dockerfile, configuração Nginx e Compose próprios. O código Python não é necessário para construir a interface.
-
-## Principais mudanças no frontend
+## Principais mudanças integradas na `develop`
 
 ### Aparência e experiência
 
@@ -25,12 +18,12 @@ Aplicação Vue/TypeScript independente, que consome a API HTTP/JSON `/api/v1`. 
 
 - [useTheme.ts](src/composables/useTheme.ts) usa o relógio local do navegador para alternar entre dia (06h–17h), entardecer (17h–19h) e noite (19h–06h). A escolha de tema é salva em localStorage, com a preferência do sistema como padrão.
 - [RiskSummary.vue](src/components/RiskSummary.vue) escolhe o ícone com base nos códigos meteorológicos mais significativos do período e usa o fuso da localidade consultada para as variantes noturnas. A apresentação reaproveita os dados da API sem alterar seu contrato.
-- [styles.css](styles.css) concentra as paletas e transições. `MotionRegion.vue` (`src/components/MotionRegion.vue`, incremento local) anima mudanças de altura com ResizeObserver e Web Animations API. `ClimateBackdrop.vue` (`src/components/ClimateBackdrop.vue`, incremento local) agrupa as atualizações do fundo por quadro com requestAnimationFrame.
+- [styles.css](styles.css) concentra as paletas e transições. `MotionRegion.vue` anima mudanças de altura com ResizeObserver e Web Animations API. `ClimateBackdrop.vue` agrupa as atualizações do fundo por quadro com requestAnimationFrame.
 - As animações respeitam prefers-reduced-motion. O controle dos detalhes funciona por teclado e informa seu estado ao leitor de tela. A interface usa Vue 3, TypeScript e Vite, sem biblioteca adicional de animação.
 
 ## Desenvolvimento local
 
-Execute nesta pasta: `npm ci --ignore-scripts` e `npm run dev`. Por padrão, Vite encaminha as chamadas para `http://127.0.0.1:8000`. Para outro backend, configure `API_PROXY_TARGET` em `.env.local`; essa variável pertence apenas ao servidor de desenvolvimento. A API pode ser executada separadamente seguindo `docs/arquitetura/desacoplamento-2026-10-20.md` na raiz do projeto.
+Com a API local em execução, use nesta pasta `npm ci --ignore-scripts` e `npm run dev`. Por padrão, Vite encaminha as chamadas para `http://127.0.0.1:8000`. Para outro backend, configure `API_PROXY_TARGET` em `.env.local`; essa variável pertence apenas ao servidor de desenvolvimento. A API pode ser executada separadamente seguindo `docs/arquitetura/desacoplamento-2026-10-20.md` na raiz do projeto.
 
 ## API em origem diferente
 
@@ -42,7 +35,9 @@ Para hospedagem estática externa, publique `dist/` e configure no host a CSP eq
 
 O backend deve permitir explicitamente a origem da interface via `CLIMAPREV_CORS_ALLOW_ORIGINS` e aceitar seu próprio hostname via `CLIMAPREV_ALLOWED_HOSTS`. Não habilite wildcard em produção. O cliente não envia cookies e não implementa autenticação de consumidores.
 
-## Modo integrado existente
+## Executar frontend e API juntos
+
+Na raiz do repositório, execute `docker compose up -d --build` e abra [localhost:8080](http://localhost:8080/). Para reconstruir só a interface com a API já em execução, use `docker compose up -d --build --no-deps frontend`.
 
 Sem `VITE_API_BASE_URL`, a interface usa URLs relativas. O Compose da raiz mantém Nginx encaminhando à API na mesma origem, sem precisar de CORS. O Compose de design injeta `API_PROXY_TARGET=http://app:8000`. Os dois modos preservam o mesmo contrato da API.
 
@@ -56,14 +51,14 @@ Validação end-to-end do desacoplamento: `tests/docker/decoupling/README.md` na
 
 ## Ocorrência de chuva
 
-O resumo mostra os avisos informativos `weather_notices` recebidos da API, sem confundi-los com risco de chuva intensa. Cada cartão diário reúne acumulado e probabilidade máxima prevista. Respostas antigas sem o novo campo continuam aceitas. Os critérios estão em [avisos meteorológicos](../docs/weather-notices.md).
+O resultado mostra, acima da estimativa de risco, os avisos informativos `weather_notices` recebidos da API, sem confundi-los com risco de chuva intensa. Cada cartão diário reúne acumulado e probabilidade máxima prevista. Respostas antigas sem o novo campo continuam aceitas. Os critérios estão em [avisos meteorológicos](../docs/weather-notices.md).
 
 ## Destaques datados por medição
 
-`weather_outlook` mostra picos horários de precipitação e rajadas, inclusive faixas de menor intensidade, com todas as datas empatadas. Outras medições e fontes ficam recolhidas. Não se faz média entre dias para esconder picos, nem se atribui uma escala oficial de risco à temperatura absoluta ou umidade média. Veja [fontes e adaptações](../docs/weather-notices.md).
+O bloco **Destaques do período**, acima da estimativa de risco, usa `weather_outlook` para mostrar picos horários de precipitação e rajadas, inclusive faixas de menor intensidade, com todas as datas empatadas. Outras medições e fontes ficam recolhidas. Não se faz média entre dias para esconder picos, nem se atribui uma escala oficial de risco à temperatura absoluta ou umidade média. Veja [fontes e adaptações](../docs/weather-notices.md).
 
 ## Qualidade e refatoração — 02/12/2026
 
-Node.js >=22. O lock auditado ficou sem vulnerabilidades; build, 86 testes e ESLint com zero avisos passaram. `vue-tsc` 3.3.14 e overrides restritos de `js-beautify` (editorconfig 4.0.2/glob 15.0.0) corrigem a cadeia de desenvolvimento; reavaliar os overrides quando o upstream atualizar.
+O lock auditado ficou sem vulnerabilidades; build, 86 testes e ESLint com zero avisos passaram. `vue-tsc` 3.3.14 e overrides restritos de `js-beautify` (editorconfig 4.0.2/glob 15.0.0) corrigem a cadeia de desenvolvimento; reavaliar os overrides quando o upstream atualizar.
 
 Rolagem compartilhada em `usePanelScroll`, ícone isolado e datas de condições calculadas reativamente reduzem responsabilidades repetidas. Os gates verificam os controles atuais por teclado e aceitam somente o catálogo conhecido de referências HTTPS. O [relatório final](../docs/operacoes/conclusao-qualidade-refatoracao-2026-12-02.md) registra escopo, evidências e limites.
